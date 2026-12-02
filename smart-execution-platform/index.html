@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Execution Platform</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Smart Execution Platform</h1>
+  <p class="sub">Queue jobs, run them in parallel, and watch each step succeed, retry or fail.</p>
+
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b id="sQ">0</b><span>Queued</span></div>
+    <div class="stat"><b id="sR">0</b><span>Running</span></div>
+    <div class="stat"><b id="sD">0</b><span>Completed</span></div>
+    <div class="stat"><b id="sF">0</b><span>Failed</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>New job</h2>
+      <label for="name">Job name</label>
+      <input id="name" placeholder="Nightly data sync">
+      <label for="steps">Steps (comma separated)</label>
+      <input id="steps" value="Fetch, Validate, Transform, Publish">
+      <label for="prio">Priority</label>
+      <select id="prio"><option value="1">High</option><option value="2" selected>Normal</option><option value="3">Low</option></select>
+      <label for="conc">Jobs running at once: <span id="concv">2</span></label>
+      <input id="conc" type="range" min="1" max="4" value="2">
+      <div class="row">
+        <button id="add">Add job</button>
+        <button id="demo" class="ghost">Add 3 samples</button>
+      </div>
+      <div class="row">
+        <button id="toggle" class="ghost">Pause queue</button>
+        <button id="clear" class="ghost">Clear finished</button>
+      </div>
+      <div class="log" id="log" role="log" aria-label="Execution log"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Jobs</h2>
+      <div id="jobs"></div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
